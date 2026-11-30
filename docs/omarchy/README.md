@@ -104,6 +104,9 @@ executa `pacman -R`. Os itens adicionados são:
 - GitHub CLI, Lazygit e Lazydocker quando ausentes, com ícones e aparência
   configurados pelo helper compartilhado. Outros ajustes e o primeiro backup
   são preservados.
+- [Plugins do Herdr](../en/HERDR.md#plugins-and-plugin-manager-shortcut) compatíveis
+  com as dependências existentes, usando `--yes`, e atalho `prefix+p` para o
+  Plugin Manager, preservando plugins e atalhos personalizados.
 - Skills CLI, Kimi Code, Agentlytics, Antigravity CLI e Spec-Kit, sem repetir
   os CLIs já instalados pelo Omarchy. Agentlytics recebe a aprovação limitada
   de `better-sqlite3` e validação do binding em memória.
@@ -139,8 +142,8 @@ o serviço e as permissões de acesso são preparados quando necessário.
 
 Downloads, ferramentas e skills pertencem ao usuário-alvo, inclusive quando
 o script é iniciado por `sudo`. O `uv` usa o gerenciador do Omarchy quando
-ausente. Os plugins opcionais do Herdr seguem a
-[lista de instalação manual](../../README.md#herdr-plugins).
+ausente. Plugins sem dependências disponíveis são informados e pulados;
+nenhum runtime adicional é instalado somente para um plugin.
 
 ## Validação após a instalação
 

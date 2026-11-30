@@ -122,6 +122,14 @@ abertura real com `agent-browser doctor --offline`; esse comando usa uma sessão
 temporária em `about:blank` e a fecha. Um retorno de `--version` sozinho não
 comprova que o navegador funciona. Não aplique `--no-sandbox` por padrão.
 
+## Comandos de plugins do Herdr
+
+Remova o contexto herdado `HERDR_*` dos comandos de instalação e listagem de
+plugins, preservando apenas o override explícito `HERDR_CONFIG_PATH`. Um socket
+herdado pode encaminhar operações para uma sessão aberta mesmo com outro HOME.
+Em testes, confirme que o registro temporário está vazio antes de instalar.
+Use `--yes` com stdin vazio e preserve sessões, atalhos e registros existentes.
+
 ## APT e repositórios
 
 - Chaves APT pertencem a `/etc/apt/keyrings/`.

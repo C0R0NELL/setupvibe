@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | Desktop | macOS, Linux, and WSL | Installed |
 | Server | Supported Linux distributions | Installed |
+| Omarchy | Omarchy 4 | Existing native Herdr reused |
 | Windows (Beta) | Native Windows | Not installed |
 
 The SetupVibe Windows edition does not install Herdr because native Windows support remains a preview in the upstream project. You can use the Desktop edition inside WSL when you need the stable Linux binary on Windows.
@@ -27,6 +28,54 @@ The selected binary passes the existing SetupVibe download checks before it is i
 SetupVibe then runs `herdr --version` with the target user's `PATH`. A failed download, an unsupported architecture, an unexpected asset URL, or an invalid command stops the current installation step.
 
 Running SetupVibe again checks the current manifest and replaces the managed binary with the latest stable release available for the machine.
+
+## Plugins and Plugin Manager Shortcut
+
+After Herdr is available, Unix Desktop, Server and Omarchy run the shared
+`utils/install_herdr_plugins.py` as the target user. It installs compatible
+plugins with `--yes` and empty stdin, without adding language runtimes.
+
+| Plugin | Availability with the edition's usual dependencies |
+| --- | --- |
+| Plugin Manager, Account Hub, Herdr Plus, TTT | Desktop, Server and Omarchy; Plus and TTT can download native binaries |
+| Agents Sidebar | Linux, WSL, Server and Omarchy; Python curses required |
+| Prompt Library | Existing Go 1.25+ required |
+| Ovis, formerly Herdr Web UI | Existing Bun 1.4+ and Node.js 18+ required |
+| Herdr Board | Existing Rust/Cargo required; uses the documented `v0.19.0` ref |
+
+Herdr version and platform requirements are checked before installation.
+Missing or outdated dependencies produce a skip message; download, build and
+registration failures fail the step. Existing registrations, disabled plugins,
+local links and the former Web UI registration are preserved on reruns.
+
+The helper adds this shortcut to Herdr's resolved configuration path, respecting
+`HERDR_CONFIG_PATH`:
+
+```toml
+[[keys.command]]
+key = "prefix+p"
+type = "plugin_action"
+command = "ray.plugin-manager.open"
+description = "Open Plugin Manager"
+```
+
+With the default prefix, press **Ctrl+B**, release, then press **p**. A custom
+prefix continues to apply. Existing Plugin Manager shortcuts or custom bindings
+on `prefix+p` are preserved, with no duplicate entries. The original file's
+formatting and permissions and its first `config.toml.bak` are preserved.
+Configuration changes are validated with `herdr config check` and rolled back
+if validation fails.
+
+No live session is restarted or controlled during installation. For a session
+that is already open, apply the shortcut from its terminal:
+
+```bash
+herdr server reload-config
+```
+
+Account login, sidebar activation and Ovis connection setup remain in their
+own interfaces. Native Windows does not install these plugins; WSL uses the
+Unix Desktop flow. See the [plugin list](../../README.md#herdr-plugins) for sources.
 
 ## Start Your First Session
 

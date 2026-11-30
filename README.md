@@ -126,42 +126,46 @@ See [installation, locations, and update behavior](docs/en/ENVIRONMENT_SKILL.md)
 
 ### Herdr Plugins
 
-After SetupVibe finishes, install the desired Herdr plugins manually from your
-user terminal. This fork keeps the following list as a post-installation
-reference for Linux, macOS, and WSL:
+Unix Desktop, Server and Omarchy automatically install the following Herdr
+plugins when their platform, Herdr version and existing dependencies support
+them. Installation uses `--yes` as the target user; registered plugins,
+including disabled plugins and local links, are preserved. No extra runtime
+is installed solely for a plugin. Skipped plugins are reported with a reason.
+
+Plugin Manager opens with `Ctrl+B`, then `p`, using Herdr's default prefix.
+Existing custom shortcuts are preserved. See the [Herdr guide](docs/en/HERDR.md#plugins-and-plugin-manager-shortcut)
+for availability and configuration behavior. Native Windows does not install Herdr.
 
 | Plugin | Purpose | Main requirements |
 | --- | --- | --- |
 | [Account Hub](https://github.com/C0R0NELL/herdr-account-hub) | Switch Codex/Claude accounts and check usage; Claude support is in beta. | Python 3.11+ and the relevant agent CLI. |
 | [Herdr Plus](https://github.com/cloudmanic/herdr-plus) | Workspace templates and quick actions. | Herdr 0.7.0+; Go is optional on Linux/macOS. |
 | [Prompt Library](https://github.com/jwkicklighter/herdr-prompt-library) | Browse, manage, and insert Markdown prompts into the focused pane without submitting them. | Herdr 0.7.5+ and Go 1.25+. |
-| [Herdr Web UI](https://github.com/devswha/herdr-web-ui) | Access agent chats and terminals from a browser or phone. | Herdr 0.9.0+, Bun 1.4+, and Node.js 18+ on Linux/macOS. |
+| [Ovis, formerly Herdr Web UI](https://github.com/devswha/ovis) | Access agent chats and terminals from a browser or phone. | Herdr 0.9.0+, Bun 1.4+, and Node.js 18+ on Linux/macOS. |
 | [Herdr Board](https://github.com/nelsonPires5/herdr-board) | Kanban cards that dispatch prompts to agents. | Herdr 0.9.0+ with socket protocol 22, Git, and Rust/Cargo. |
 | [Agents Sidebar](https://github.com/C0R0NELL/herdr-agents-sidebar) | Group native sidebar agents by machine and workspace. | Linux, Herdr 0.9.3+, and Python 3.11+ with curses. |
 | [Herdr Plugin Manager](https://github.com/speardragon/herdr-plugin-manager) | Browse, install, update, and manage plugins from a popup. | Herdr 0.7.4+, Bash, and Python 3. |
-| [TTT](https://github.com/eugenioenko/ttt) | Terminal editor integrated into Herdr panes. | Herdr 0.7.0+, Git, and ripgrep for the full feature set. |
+| [TTT](https://github.com/eugenioenko/ttt) | Terminal editor integrated into Herdr panes. | Herdr 0.8.2+, Git, and ripgrep for the full feature set. |
 
-Check the linked READMEs for configuration, keybindings, and current
-compatibility, then run the commands for the plugins you want:
+For manual installation on another machine, check the linked READMEs and use:
 
 ```bash
 herdr --version
-herdr plugin install C0R0NELL/herdr-account-hub
-herdr plugin install cloudmanic/herdr-plus
-herdr plugin install jwkicklighter/herdr-prompt-library
-herdr plugin install devswha/herdr-web-ui
-herdr plugin install nelsonPires5/herdr-board --ref v0.19.0
-herdr plugin install C0R0NELL/herdr-agents-sidebar
-herdr plugin install speardragon/herdr-plugin-manager
-herdr plugin install eugenioenko/ttt/herdr-plugin
+herdr plugin install C0R0NELL/herdr-account-hub --yes
+herdr plugin install cloudmanic/herdr-plus --yes
+herdr plugin install jwkicklighter/herdr-prompt-library --yes
+herdr plugin install devswha/ovis --yes
+herdr plugin install nelsonPires5/herdr-board --ref v0.19.0 --yes
+herdr plugin install C0R0NELL/herdr-agents-sidebar --yes
+herdr plugin install speardragon/herdr-plugin-manager --yes
+herdr plugin install eugenioenko/ttt/herdr-plugin --yes
 herdr plugin list
 ```
 
 The TTT plugin lives in the repository's `herdr-plugin` subdirectory and
-installs the editor binary if it is missing from `PATH`. Web UI's repository
-also provides an installer for missing prerequisites. After installing Agents
-Sidebar, choose **Apply sidebar** in the Plugin Manager to activate it in the
-current session. See the [SetupVibe Herdr guide](docs/en/HERDR.md) for sessions
+installs the editor binary if it is missing from `PATH`. Use the plugins'
+interfaces for account login, connection setup and sidebar preferences.
+See the [SetupVibe Herdr guide](docs/en/HERDR.md) for sessions
 and shortcuts.
 
 ## Contributing

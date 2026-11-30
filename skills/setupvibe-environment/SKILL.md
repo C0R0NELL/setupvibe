@@ -149,6 +149,7 @@ To leave work running, detach with `Ctrl+B`, then `q`; run `herdr` to reconnect.
 | Tool | Command or example | Use for | Editions |
 | --- | --- | --- | --- |
 | Herdr | `herdr` (**interactive**); `herdr config check` | Organize workspaces, tabs and panes with agent status; validate its configuration. | D, S, O |
+| Herdr plugins | `herdr plugin list`; `herdr plugin action list` | Inspect automatically installed compatible plugins; Plugin Manager opens with `Ctrl+B`, then `p`, unless a custom binding is preserved. | D, S, O; depends on platform and installed runtimes |
 | Tmux | `tmux new -s NAME`; `tmux ls`; `tmux attach -t NAME` | Manage persistent terminal sessions; new/attach are interactive. | D, S, O |
 | Skills CLI | `skills list --global`; `skills find TERM` | Discover installed skills or search for skills relevant to a task; use `skills.cmd` in Windows PowerShell. | D, S, W, O |
 | Spec-Kit | `specify check`; `specify init PROJECT` | Check prerequisites or initialize a specification-driven project when requested. | D, O |

@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | Desktop | macOS, Linux y WSL | Instalado |
 | Server | Distribuciones Linux compatibles | Instalado |
+| Omarchy | Omarchy 4 | Se reutiliza Herdr nativo |
 | Windows (Beta) | Windows nativo | No instalado |
 
 La edición Windows de SetupVibe no instala Herdr porque el soporte nativo del proyecto para esa plataforma sigue en preview. En Windows, la edición Desktop se puede ejecutar dentro de WSL para usar el binario Linux estable.
@@ -27,6 +28,23 @@ El binario seleccionado pasa por las verificaciones de descarga de SetupVibe y s
 Después de la instalación, SetupVibe ejecuta `herdr --version` con el `PATH` del usuario de destino. El paso falla si la descarga no termina, la arquitectura no es compatible, el manifiesto apunta a un origen inesperado o el comando instalado no se puede ejecutar.
 
 Una nueva ejecución de SetupVibe consulta el manifiesto actual y reemplaza el binario administrado por la release estable disponible para la máquina.
+
+## Plugins y Atajo de Plugin Manager
+
+Desktop Unix, Server y Omarchy instalan plugins compatibles con la plataforma,
+la versión de Herdr y las dependencias existentes mediante `--yes`. No se añade
+ningún runtime solo para plugins. Server incluye Plugin Manager, Account Hub,
+Herdr Plus, Agents Sidebar y TTT; Prompt Library, Board y Ovis necesitan Go,
+Rust y Bun, respectivamente. Los plugins omitidos se indican.
+
+Plugin Manager usa `prefix+p`: con el prefijo predeterminado, pulse **Ctrl+B**,
+suelte y pulse **p**. Se conservan plugins existentes, enlaces locales, estados
+desactivados y atajos personalizados. Se valida la configuración y se conserva
+la primera copia de seguridad. Las sesiones no se reinician; ejecute
+`herdr server reload-config` en la sesión actual para aplicar el atajo.
+
+Consulte [la referencia de disponibilidad y configuración](../en/HERDR.md#plugins-and-plugin-manager-shortcut).
+Windows nativo sigue sin Herdr; WSL utiliza el flujo Unix.
 
 ## Primera Sesión
 

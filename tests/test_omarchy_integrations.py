@@ -76,6 +76,7 @@ if [[ "${MOCK_CONSUME_STDIN:-}" == 1 ]]; then cat >/dev/null; fi
 if [[ "$*" == 'doctor --offline' && "${MOCK_BROWSER_FAIL:-}" == 1 ]]; then exit 31; fi
 ''')
         self.command("fzf", 'printf "fzf 0.60.0\\n"\n')
+        self.command("herdr", 'echo "Unstubbed Herdr command in an isolated test" >&2; exit 90\n')
 
     def command(self, name, body):
         target = self.bin / name
@@ -211,7 +212,7 @@ install_pet
         for name in (
             "detect_user", "check_omarchy", "confirm_installation", "install_additional_packages",
             "install_setupvibe_files", "configure_php_and_rails", "configure_python_go_rust",
-            "configure_javascript", "install_optional_ai_tools", "write_starship_config",
+            "configure_javascript", "install_optional_ai_tools", "install_herdr_plugins", "write_starship_config",
             "write_aliases", "append_shell_integration", "configure_portainer",
             "configure_tailscale", "configure_ssh", "install_terminal_browser",
             "install_harlequin", "install_pet", "install_redis_tui", "install_yazi",
@@ -224,6 +225,7 @@ install_pet
         result = self.run_shell(commands, extra_env={"MOCK_CONSUME_STDIN": "1"})
         self.require_success(result)
         self.assertIn("CALLER_COMPLETED", result.stdout)
+        self.assertIn("STAGE: install_herdr_plugins", result.stdout)
         self.assertIn("STAGE: install_yazi", result.stdout)
         self.assertIn("concluído.", result.stdout)
         self.assertTrue((self.home / ".claude/skills/setupvibe-environment/SKILL.md").exists())

@@ -170,6 +170,8 @@ Press `prefix + I` inside tmux to install all plugins. See [tmux.md](tmux.md) fo
 
 ### Step 13 — AI CLI Tools
 
+Herdr also receives [compatible plugins and the Plugin Manager shortcut](../../en/HERDR.md#plugins-and-plugin-manager-shortcut), using `--yes` and existing runtimes. Existing plugins and custom keybindings are preserved.
+
 Installs npm packages globally, and Herdr and Antigravity CLI from their official release manifests:
 
 | Tool               | Installation                     |

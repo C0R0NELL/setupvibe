@@ -10,6 +10,7 @@ O [Herdr](https://github.com/herdrdev/herdr) organiza agentes de código em work
 | --- | --- | --- |
 | Desktop | macOS, Linux e WSL | Instalado |
 | Server | Distribuições Linux compatíveis | Instalado |
+| Omarchy | Omarchy 4 | Herdr nativo reutilizado |
 | Windows (Beta) | Windows nativo | Não instalado |
 
 A edição Windows do SetupVibe não instala o Herdr porque o suporte nativo do projeto para essa plataforma ainda está em preview. No Windows, a edição Desktop pode ser executada dentro do WSL para usar o binário Linux estável.
@@ -27,6 +28,23 @@ O binário selecionado passa pelas verificações de download do SetupVibe e é 
 Depois da instalação, o SetupVibe executa `herdr --version` com o `PATH` do usuário de destino. O passo falha quando o download não termina, a arquitetura não é compatível, o manifesto aponta para uma origem inesperada ou o comando instalado não pode ser executado.
 
 Uma nova execução do SetupVibe consulta o manifesto atual e substitui o binário gerenciado pela release estável disponível para a máquina.
+
+## Plugins e Atalho do Plugin Manager
+
+Desktop Unix, Server e Omarchy instalam automaticamente os plugins compatíveis
+com o sistema, a versão do Herdr e as dependências existentes, usando `--yes`.
+Nenhum runtime é instalado somente para um plugin. No Server leve entram
+Plugin Manager, Account Hub, Herdr Plus, Agents Sidebar e TTT; Prompt Library,
+Board e Ovis exigem Go, Rust e Bun, respectivamente. Plugins pulados são informados.
+
+O Plugin Manager recebe `prefix+p`: com o prefixo padrão, pressione **Ctrl+B**,
+solte e pressione **p**. Plugins existentes, links locais, plugins desativados
+e atalhos personalizados são preservados. A configuração é validada, o primeiro
+backup é mantido e sessões abertas não são reiniciadas. Para aplicar o atalho
+na sessão atual, execute `herdr server reload-config` nesse terminal.
+
+Consulte [a referência de disponibilidade e configuração](../en/HERDR.md#plugins-and-plugin-manager-shortcut).
+Windows nativo continua sem Herdr; WSL usa o fluxo Unix.
 
 ## Primeira Sessão
 

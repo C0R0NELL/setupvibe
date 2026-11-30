@@ -148,6 +148,8 @@ Pressione `prefix + I` dentro do tmux para instalar todos os plugins. Consulte o
 
 ### Passo 7 — Ferramentas de IA CLI
 
+O Herdr também recebe [plugins compatíveis e o atalho do Plugin Manager](../../pt-br/HERDR.md#plugins-e-atalho-do-plugin-manager). A falta de Go, Rust ou Bun gera um aviso e o plugin é pulado; nenhum runtime adicional é instalado para plugins. Plugins e atalhos personalizados são preservados.
+
 Instala o **Node.js 24** pelo repositório APT do NodeSource, instala os pacotes npm globalmente e obtém o Herdr pelo manifesto oficial de releases:
 
 | Ferramenta         | Instalação                       |

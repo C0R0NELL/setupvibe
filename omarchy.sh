@@ -633,6 +633,11 @@ install_environment_skill() {
         --skills-package "$npm_root/skills" --source "$skill_source"
 }
 
+install_herdr_plugins() {
+    install_setupvibe_helper install_herdr_plugins.py
+    user_do python3 "$REAL_HOME/.setupvibe/bin/install_herdr_plugins.py"
+}
+
 install_agent_browser() {
     local npm_prefix
     user_do node -e 'if (Number(process.versions.node.split(".")[0]) < 24) { console.error("agent-browser requires Node.js 24+. Update Node through Omarchy/mise."); process.exit(1); }'
@@ -730,6 +735,7 @@ main() {
     configure_javascript
     configure_lazy_ui
     install_optional_ai_tools
+    install_herdr_plugins
     install_environment_skill
     write_starship_config
     write_aliases

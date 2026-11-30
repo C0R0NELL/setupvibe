@@ -905,6 +905,23 @@ step_6() {
 }
 
 
+install_herdr_plugins() {
+    local helper_path="$REAL_HOME/.setupvibe/bin/install_herdr_plugins.py"
+    local helper_source=""
+
+    if [[ -f "${BASH_SOURCE[0]}" ]]; then
+        helper_source="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/utils/install_herdr_plugins.py"
+    fi
+    user_do mkdir -p "$(dirname -- "$helper_path")"
+    if [[ -f "$helper_source" ]]; then
+        user_do install -m 0644 "$helper_source" "$helper_path"
+    else
+        safe_download "https://raw.githubusercontent.com/C0R0NELL/setupvibe/main/utils/install_herdr_plugins.py" "$helper_path"
+    fi
+    user_do env PATH="$REAL_HOME/.local/bin:$REAL_HOME/.local/go/bin:$REAL_HOME/.cargo/bin:$REAL_HOME/.bun/bin:$PATH" \
+        /usr/bin/python3 "$helper_path"
+}
+
 install_environment_skill() {
     local npm_path=$1
     local npm_root=$2
@@ -1020,6 +1037,7 @@ step_7() {
 
     echo "Installing Herdr..."
     install_herdr
+    install_herdr_plugins
 }
 
 

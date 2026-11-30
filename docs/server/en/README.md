@@ -142,6 +142,8 @@ Press `prefix + I` inside tmux to install all plugins. See the [Tmux Guide](../.
 
 ### Step 7 — AI CLI Tools
 
+Herdr also receives [compatible plugins and the Plugin Manager shortcut](../../en/HERDR.md#plugins-and-plugin-manager-shortcut). Missing Go, Rust or Bun dependencies cause a reported skip; no extra runtime is installed for plugins. Existing plugins and custom keybindings are preserved.
+
 Installs **Node.js 24** from the NodeSource APT repository, installs the npm packages globally, and obtains Herdr from its official release manifest:
 
 | Tool               | Installation                     |

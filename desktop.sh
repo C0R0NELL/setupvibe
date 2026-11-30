@@ -739,6 +739,26 @@ install_herdr() {
     echo -e "${GREEN}✔ Herdr installed and validated.${NC}"
 }
 
+install_herdr_plugins() {
+    local helper_path="$REAL_HOME/.setupvibe/bin/install_herdr_plugins.py"
+    local helper_source="" python_path="/usr/bin/python3"
+
+    if [[ -f "${BASH_SOURCE[0]}" ]]; then
+        helper_source="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/utils/install_herdr_plugins.py"
+    fi
+    user_do mkdir -p "$(dirname -- "$helper_path")"
+    if [[ -f "$helper_source" ]]; then
+        user_do install -m 0644 "$helper_source" "$helper_path"
+    else
+        safe_download "https://raw.githubusercontent.com/C0R0NELL/setupvibe/main/utils/install_herdr_plugins.py" "$helper_path"
+    fi
+    if $IS_MACOS; then
+        python_path="$(brew_cmd --prefix "python@$PYTHON_VERSION")/bin/python$PYTHON_VERSION"
+    fi
+    user_do env PATH="$REAL_HOME/.local/bin:$REAL_HOME/.local/go/bin:$REAL_HOME/.cargo/bin:$REAL_HOME/.bun/bin:$BREW_PREFIX/bin:$PATH" \
+        "$python_path" "$helper_path"
+}
+
 install_antigravity() {
     local antigravity_os
     local antigravity_arch
@@ -1738,6 +1758,7 @@ step_13() {
 
     echo "Installing Herdr..."
     install_herdr
+    install_herdr_plugins
 
     echo "Installing Antigravity CLI..."
     install_antigravity

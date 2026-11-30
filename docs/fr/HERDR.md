@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | Desktop | macOS, Linux et WSL | Installé |
 | Server | Distributions Linux compatibles | Installé |
+| Omarchy | Omarchy 4 | Herdr natif réutilisé |
 | Windows (Beta) | Windows natif | Non installé |
 
 L'édition Windows de SetupVibe n'installe pas Herdr, car la prise en charge native de cette plateforme reste en preview dans le projet d'origine. Sous Windows, l'édition Desktop peut être exécutée dans WSL pour utiliser le binaire Linux stable.
@@ -27,6 +28,24 @@ Le binaire sélectionné passe par les vérifications de téléchargement de Set
 Après l'installation, SetupVibe exécute `herdr --version` avec le `PATH` de l'utilisateur cible. L'étape échoue si le téléchargement ne se termine pas, si l'architecture n'est pas compatible, si le manifeste pointe vers une origine inattendue ou si la commande installée ne peut pas être exécutée.
 
 Une nouvelle exécution de SetupVibe consulte le manifeste actuel et remplace le binaire géré par la release stable disponible pour la machine.
+
+## Plugins et Raccourci Plugin Manager
+
+Desktop Unix, Server et Omarchy installent les plugins compatibles avec le
+système, la version de Herdr et les dépendances existantes avec `--yes`.
+Aucun runtime supplémentaire n'est installé pour les plugins. Server inclut
+Plugin Manager, Account Hub, Herdr Plus, Agents Sidebar et TTT ; Prompt Library,
+Board et Ovis nécessitent Go, Rust et Bun, respectivement. Les exclusions sont signalées.
+
+Plugin Manager utilise `prefix+p` : avec le préfixe par défaut, appuyez sur
+**Ctrl+B**, relâchez, puis appuyez sur **p**. Les plugins existants, liens locaux,
+états désactivés et raccourcis personnalisés sont conservés. La configuration
+est validée et la première sauvegarde est préservée. Aucune session n'est
+redémarrée ; exécutez `herdr server reload-config` dans la session actuelle
+pour appliquer le raccourci.
+
+Voir [la référence de disponibilité et de configuration](../en/HERDR.md#plugins-and-plugin-manager-shortcut).
+Windows natif reste sans Herdr ; WSL utilise le flux Unix.
 
 ## Première Session
 
